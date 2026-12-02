@@ -1,0 +1,24 @@
+{
+    "SdkRoot": "Assets/Photon/Quantum",
+    "AssetSearchPaths": [
+        "Assets"
+    ],
+    "NewAssetsLocation": "Assets/QuantumUser/Resources",
+    "AutoBuildOnSceneSave": 96,
+    "AutoBuildOnPlaymodeChanged": 96,
+    "AutoBuildOnBuild": 96,
+    "AssetGuidOverrides": [
+        {
+            "UnityGuid": "9317a1b3608e74663a9e89958667c45d",
+            "UnityFileId": 11400000,
+            "Guid": {
+                "Value": 275778559730485598
+            }
+        }
+    ],
+    "UseQuantumUnityDBAssetPostprocessor": true,
+    "UseQuantumToolbarUtilities": false,
+    "QuantumToolbarZone": 0,
+    "UsePhotonAppVersionsPostprocessor": true,
+    "EntityComponentInspectorMode": 2
+}

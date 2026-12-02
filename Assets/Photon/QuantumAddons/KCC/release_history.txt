@@ -1,0 +1,76 @@
+# Photon Quantum KCC Addon
+
+Last tested with `Quantum SDK 3.0.12 Stable 2123`
+
+## 3.0.6
+
+- Added runtime-mutable character shape and collision mask - KCCData.Radius, KCCData.Height, KCCData.CollisionLayerMask. Values are initialized from KCCSettings and can be overridden per entity using KCC.SetRadius(), KCC.SetHeight(), KCC.SetCollisionLayerMask().
+- Added KCC.ApplySettings(KCCSettings) - assigns the settings asset and copies runtime-mutable values into KCCData, reverting any overrides. Called automatically on initialization, use it to switch settings assets at runtime.
+- The capsule gizmo (QPrototypeKCC) reflects runtime KCCData.Radius and KCCData.Height values in play mode.
+- Added KCC sleeping - the KCC falls asleep after a period of inactivity (KCCSettings.SleepDelay) and skips physics processing, reducing simulation cost of idle characters. Automatic sleeping is disabled by default (SleepDelay = 0), manual KCC.Sleep() works always.
+- A sleeping KCC does not resolve penetration and does not update collisions (no OnEnter()/OnExit() callbacks) until it is woken up by activity (input, velocity, force, impulse, jump, teleport) or manually.
+- Added KCC.Sleep() and KCC.WakeUp(FP) for manual control over the sleep state (exposed in KCC.IsAsleep). Call WakeUp() after teleporting a sleeping KCC or when surrounding geometry changes.
+- Added KCCStageInfo.SuppressProcessor(KCCProcessorInfo) - suppresses a single processor registration (identified by its KCCProcessorInfo) in the current stage and all remaining stages of the current KCC update.
+- Processors no longer receive stage callbacks (IBeforeMove, IAfterMoveStep, IAfterMove) after their collision ends (OnExit() returning true) or after being removed with KCC.RemoveModifier() within the same update.
+- Velocity integration in EnvironmentProcessor now uses KCCData.DeltaTime instead of frame delta time and respects delta time modifications done by other processors.
+- KCC and KCCProcessorLink components are now marked with [CodeGen(NotMainUnityWrapper)]. The addon ships only minimal QPrototypeKCC and QPrototypeKCCProcessorLink class stubs - CodeGen no longer modifies files in the addon folder.
+- Fixed duplicated entries in KCCShapeCastInfo.TriggerHits and KCCShapeCastInfo.ColliderHits after sorting shape-cast results.
+- Fixed penetration projection on mesh colliders - contacts on the first triangle of a mesh were ignored.
+- Fixed KCCData.GroundDistance while ground snapping is active - it now reports the real distance to the grounded position instead of 0.
+- Fixed typos + minor corrections.
+
+## 3.0.5
+
+- Fixed position in CapsuleCast.
+- Improved mesh collider depenetration algorithm.
+- Added support for processor priority and sorting - virtual FP KCCProcessor.GetPriority(). Processors with higher priority are executed first.
+- Added full support for processor suppressing - KCCContext.StageInfo.SuppressProcessors<T>(). This skips execution of all pending processors of type T in current stage - e.g. IBeforeMove.
+- Environment Processor - added IPrepareData interface to allow modifying KCCData properties (like Gravity) before calculating velocities.
+
+## 3.0.4
+
+- Added Entity reference to KCC.
+- KCC.Teleport(FPVector3) marked as obsolete and replaced by KCC.Teleport(Frame, FPVector3). This propagates the teleport also to Transform3D component.
+- Drawing KCC collider gizmo based on linked KCC settings when the game object is selected.
+- Quantum.Unity.asmref file moved from KCC/View/Generated to KCC/View.
+
+## 3.0.3 (Breaking Changes)
+
+- Code generated prototype scripts are now included in the addon package instead of being generated in the user project.
+  After upgrading the addon old prototype scripts are deleted and `QuantumEntityPrototypes` that used them will break.
+  To migrate choose one of the options before upgrading:
+  - A) Search And Replace Guids
+    - Close Unity Editor
+    - Open the `QPrototypeKCC.cs.meta` file, copy the Unity script guid and search and replace all occurrences of it with `ef7706d4b9fc4dc468d3a1cf0c2dde40` in files inside the Assets folder.
+    - Open the `QPrototypeKCCProcessorLink.cs.meta` file, copy the Unity script guid and search and replace all occurrences of it with `6a24c6b0be5af364298f6a16f1d81325` in files inside the Assets folder.
+  - B) Rename And Inherit Class
+    - Open the `QPrototypeKCC.cs` file in Rider or VS, rename the class to `LegacyQPrototypeKCC`, inherit it from `QPrototypeKCC` and delete its content.
+    ```csharp
+    public unsafe partial class LegacyQPrototypeKCC : QPrototypeKCC {
+    }
+    ```
+    - Open the `QPrototypeKCCProcessorLink.cs` file in Rider or VS, rename the class to `LegacyQPrototypeKCCProcessorLink`, inherit it from `QPrototypeKCCProcessorLink` and delete its content.
+    ```csharp
+    public unsafe partial class LegacyQPrototypeKCCProcessorLink : QPrototypeKCCProcessorLink {
+    }
+    ```
+    - Rename the `QPrototypeKCC` script inside Unity Editor to `LegacyQPrototypeKCC` and move it into a subfolder called `Legacy.`
+    - Rename the `QPrototypeKCCProcessorLink` script inside Unity Editor to `LegacyQPrototypeKCCProcessorLink` and move it into a subfolder called `Legacy`.
+
+## 3.0.2
+
+- Improved penetration solver.
+- Range of CCD Radius Multiplier increased to 10-90%.
+- Ground snap processor now does all checks on separate `KCCData` instance to avoid side effects.
+- `KCC.ResolvePenetration()` now takes data from `KCCData` passed as argument and stores results there.
+- Added `[Preserve]` attribute to `KCCSystem` prevent stripping.
+
+## 3.0.1
+
+- Improved multi-collider penetration correction.
+- Fixes for `StepUpProcessor`. Now it requires horizontal movement push-back to activate.
+- Fixed initialization of `KCCData.LookYaw` after spawning an entity based on its transform component.
+
+## 3.0.0
+
+- Initial release.

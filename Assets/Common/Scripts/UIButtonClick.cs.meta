@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: a290b9f91e0e47b4b26e01b6dae6e17f
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - ClickSound: {fileID: 8300000, guid: 29bf09e894e34dd19c24dd5b0f5e8227, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
