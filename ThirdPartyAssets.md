@@ -1,13 +1,8 @@
-# Assets
+# Third Party Assets
 
-## Owned by Exit Games GmbH
+Overview of the Third Party Assets included in this Sample, as defined in [LICENSE.md](LICENSE.md). The Assets owned by Exit Games are listed in [LICENSE-Annex1.md](LICENSE-Annex1.md).
 
-Licensed under section 2 of LICENSE.md.
-
-- Assets/Common/Graphics/
-- Assets/Common/Music/
-
-## Third-party
+This overview is provided for convenience only. The license of each asset is granted by its copyright owner.
 
 | Folder | Asset | Owner | License |
 |---|---|---|---|
@@ -23,6 +18,6 @@ Licensed under section 2 of LICENSE.md.
 | Assets/TextMesh Pro/Fonts/LiberationSans.ttf | Liberation Sans font | Red Hat, Inc. and Google | [SIL Open Font License 1.1](https://openfontlicense.org) |
 | Assets/TextMesh Pro/Sprites/EmojiOne.png | EmojiOne sample sprites | EmojiOne | See `Assets/TextMesh Pro/Sprites/EmojiOne Attribution.txt` |
 
-Each ThirdParty folder contains the license file from the original pack.
+Each asset pack in a ThirdParty folder includes a license or attribution file.
 
 Please read the [Unity Companion License](https://unity.com/legal/licenses/unity-companion-license) terms carefully before downloading and using the Starter Assets and TextMesh Pro assets.
