@@ -16,13 +16,15 @@ IF YOU DO NOT WISH TO BE BOUND BY THESE TERMS AND CONDITIONS, DO NOT USE THIS S
 
 "SDK" means a software developer kit in object code made available by Exit Games and explicitly licensed by Exit Games under the License Agreement for Exit Games Photon or another agreement.
 
-“Third Party Asset” means an Asset except for the Assets listed in Annex 1.
+“Third Party Asset” means an Asset except for the Assets listed in LICENSE-Assets.md.
 
 ## 2. License
 
-Exit Games hereby grants you a limited, worldwide, non-exclusive, non-transferable license to install, sublicense, modify, use the Sample to design, develop, and test an Application and to use and implement the modified or unmodified Sample in the Application and publish, sublicense, and/or distribute this Sample as part of an Application. Notwithstanding the foregoing, Third Party Assets may be used and modified for internal Application development purposes only. Any other use of a Third Party Asset, in particular any publishing, sublicensing, and/or distribution of a Third Party Asset as part of an Application, requires a license from its copyright owner.
+Exit Games hereby grants you a limited, worldwide, non-exclusive, non-transferable license to install, sublicense, modify, use the Sample to design, develop, and test an Application and to use and implement the modified or unmodified Sample in the Application and publish, sublicense, and/or distribute this Sample as part of an Application.
 
-You acknowledge and agree that your use or modification of the Sample, including of an Asset, might be subject to additional restrictions or limitations. Exit Games will make available such restrictions in the download section of the Sample, for example by providing a .txt file that sets out the applicable restrictions.
+Notwithstanding the foregoing, Third Party Assets may be used and modified for internal Application development purposes only. Any other use of a Third Party Asset, in particular any publishing, sublicensing, and/or distribution of a Third Party Asset as part of an Application, requires a license from its copyright owner.
+
+You acknowledge and agree that your use or modification of the Sample, including of an Asset, might be subject to additional restrictions or limitations. Exit Games will make available such restrictions or limitations in the download section of the Sample, for example by providing a .txt file that sets out the applicable restrictions or limitations. Additional restrictions or limitations for Third Party Assets can also be set out in a ThirdPartyAssets.md or similar file.
 
 ## 3. Warranty Disclaimer and EXCLUSION OF DAMAGES
 

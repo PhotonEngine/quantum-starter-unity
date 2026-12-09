@@ -1,6 +1,6 @@
 # Third Party Assets
 
-Overview of the Third Party Assets included in this Sample, as defined in [LICENSE.md](LICENSE.md). The Assets owned by Exit Games are listed in [LICENSE-Annex1.md](LICENSE-Annex1.md).
+Overview of the Third Party Assets included in this Sample, as defined in [LICENSE.md](LICENSE.md). The Assets owned by Exit Games are listed in [LICENSE-Assets.md](LICENSE-Assets.md).
 
 This overview is provided for convenience only. The license of each asset is granted by its copyright owner.
 
