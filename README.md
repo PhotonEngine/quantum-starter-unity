@@ -2,7 +2,9 @@
 
 # Quantum Starter for Unity
 
-A Unity sample project with three tiny multiplayer games built with Photon Quantum 3: a third person character to run around with, a platformer race for coins and a shooter where you hunt flying chickens. Each one is a single scene with a handful of commented scripts, small enough to read in one sitting.
+*An official Photon Quantum sample from the [Photon Engine](https://www.photonengine.com) team.*
+
+Three tiny multiplayer games in one Unity project, built with Quantum 3: a third person character to run around with, a platformer race for coins and a shooter where you hunt flying chickens. Each one is a single scene with a handful of commented scripts, small enough to read in one sitting.
 
 Gameplay runs in Quantum's deterministic simulation, so every client predicts and rolls back the same game state and movement stays smooth even on poor connections. Characters are driven by the Quantum KCC addon. Fusion versions of the same games (Client Host and Shared Authority) are available as separate projects.
 
